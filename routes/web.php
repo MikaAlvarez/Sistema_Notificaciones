@@ -37,6 +37,12 @@ Route::middleware('auth')->group(function () {
             ->pluck('data');
     });
 
+    // 🔔 Marcar notificaciones como leídas
+    Route::post('/notificaciones/leer', function () {
+        auth()->user()->unreadNotifications->markAsRead();
+        return response()->json(['ok' => true]);
+    })->name('notificaciones.leer');
+
 });
 
 require __DIR__.'/auth.php';

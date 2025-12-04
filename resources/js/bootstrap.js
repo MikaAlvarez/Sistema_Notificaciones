@@ -31,8 +31,9 @@ function agregarNotificacion(texto, url = null) {
 
     notifCount.classList.remove("hidden");
 
-    let actual = parseInt(notifCount.textContent);
+    let actual = parseInt(notifCount.textContent) || 0;
     notifCount.textContent = actual + 1;
+
 
     const div = document.createElement("div");
     div.classList =
@@ -50,7 +51,7 @@ function agregarNotificacion(texto, url = null) {
 
     notifList.prepend(div);
 
-    new Audio("/sounds/notify.mp3").play();
+    //new Audio("/sounds/notify.mp3").play();
 }
 
 

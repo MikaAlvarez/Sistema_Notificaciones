@@ -60,5 +60,22 @@
         };
     </script>
 
+        <!-- 🔥 SCRIPT QUE ESCUCHA EL EVENTO -->
+    <script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    Echo.private("messages.{{ auth()->id() }}")
+        .listen(".NewMessageEvent", (event) => {
+            console.log("🔥 LLEGÓ EVENTO:", event);
+
+            if (window.mensajeCallback) {
+                window.mensajeCallback(event.message);
+            }
+        });
+
+});
+</script>
+
+
 </x-app-layout>
 

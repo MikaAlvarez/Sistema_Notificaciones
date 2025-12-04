@@ -34,40 +34,65 @@
             <!-- Right side: Notifications + User dropdown -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">
 
-                <!-- CAMPANITA -->
-                <div class="relative me-4" x-data="{ openNotif: false }">
+            <!-- CAMPANITA -->
+            <div class="relative me-4" x-data="{ openNotif: false }">
 
-                    <button @click="openNotif = !openNotif"
-                        class="relative p-2 rounded-full hover:bg-gray-100 transition">
+                <button
+                    @click="openNotif = !openNotif; marcarNotificacionesLeidas()"
+                    class="relative p-2 rounded-full hover:bg-gray-100 transition">
 
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                            class="h-6 w-6 text-gray-700"
-                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 01-6 0v-1m6 0H9" />
-                        </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                        class="h-6 w-6 text-gray-700"
+                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 01-6 0v-1m6 0H9" />
+                    </svg>
 
-                        <span id="notif-count"
-                              class="hidden absolute -top-1 -right-1 bg-red-600 text-white text-xs px-1.5 py-0.5 rounded-full">
-                            0
-                        </span>
-                    </button>
+                <span id="notif-count"
+                    class="hidden absolute -top-1 -right-1 bg-red-600 text-white text-xs px-1.5 py-0.5 rounded-full">
+                    0
+                </span>
+            </button>
 
-                    <!-- Dropdown notificaciones -->
-                    <div x-show="openNotif"
-                        @click.away="openNotif = false"
-                        class="absolute right-0 mt-2 w-64 bg-white border rounded shadow-lg p-2 z-50">
+            <!-- Dropdown notificaciones -->
+            <div x-show="openNotif"
+                @click.away="openNotif = false"
+                class="absolute right-0 mt-2 w-64 bg-white border rounded shadow-lg p-2 z-50">
 
-                        <h3 class="text-sm font-semibold mb-2">Notificaciones</h3>
+                <h3 class="text-sm font-semibold mb-2">Notificaciones</h3>
 
-                        <div id="notif-list" class="space-y-2 max-h-60 overflow-y-auto">
-                        </div>
+                <div id="notif-list" class="space-y-2 max-h-60 overflow-y-auto">
+            </div>
 
-                    </div>
-                </div>
+        </div>
+    </div>
+    <script>
+        function marcarNotificacionesLeidas() {
+            fetch("{{ route('notificaciones.leer') }}", {
+                method: "POST",
+                headers: {
+                    "X-CSRF-TOKEN": "{{ csrf_token() }}",
+                    "Accept": "application/json"
+                }
+            })
+            .then(() => {
+                const count = document.getElementById("notif-count");
+                const list  = document.getElementById("notif-list");
 
+                if (count) {
+                    count.textContent = 0;   // reiniciar contador
+                    count.classList.add("hidden");
+                }
+
+                // Opcional: limpiar el listado de notificaciones ya vistas
+                // list.innerHTML = "";
+            });
+        }
+    </script>
+
+    
                 <!-- USER DROPDOWN -->
                 <x-dropdown align="right" width="48">
 
